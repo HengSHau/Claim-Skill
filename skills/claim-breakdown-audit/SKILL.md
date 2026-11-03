@@ -1,123 +1,41 @@
-# Claim Breakdown Audit Skill Guide
+---
+name: claim-breakdown-audit
+description: Audit student assistant claim forms against the corresponding Team A or Team B monthly salary breakdown workbook.
+---
 
-A reference guide and skill specification for auditing, reconciling, and cross-referencing individual student assistant claim forms against master monthly breakdown workbooks.
+# Claim Breakdown Audit
 
-## 1. Overview & Cell Mapping Reference
+## Identify the team
 
-### Individual Claim Form (`Name_Claim Form_Month Year.xlsx`)
+Read the duty code from column D and the hourly rate from column H on the same duty row of each individual claim form.
 
-| Cell | Description | Rate / Unit | 
-| ----- | ----- | ----- | 
-| **E6** | Assistant Full Name | Text | 
-| **E7** | IC Number | Text | 
-| **Q11** | Operation Duty (Code 1) | RM 6.00 / hour | 
-| **Q12** | Event Duty (Code 2) | RM 7.00 / hour | 
-| **Q13** | Other Duty / Special Task (Code 3) | RM 10.00 / hour | 
-| **Q14** | Total Claimed Hours | Hours (`=SUM(Q11:Q13)`) | 
-| **R14** | Total Claimed Pay | RM (`=SUM(R11:R13)`) | 
+| Duty code | Duty | Team A (RM/hour) | Team B (RM/hour) |
+| --- | --- | ---: | ---: |
+| 1 | Operation | 6 | 5 |
+| 2 | Event | 7 | 6 |
+| 3 | Other / Special Task | 10 | 6 |
 
-*Rule*: If any duty cell (Q11, Q12, Q13) is blank or null, evaluate it as `0`.
+Use only codes 1 and 2 to identify the team. Ignore unused blank duty rows. If populated code 1 or 2 rows give conflicting team signals or have missing or unsupported rates, or if there is no usable code 1 or 2 evidence, flag the claim for manual review. Report the relevant row numbers and code/rate pairs, skip that person's claim, and continue with the remaining claims.
 
-### Master Breakdown Form (`Breakdown Form_Month Year.xlsx` - `Salary` Sheet)
+## Select the breakdown workbook
 
-| Column | Header / Description | Rate / Note | 
-| ----- | ----- | ----- | 
-| **Col C** | Full Name | Formatted as `(A/V) Name` | 
-| **Col D** | Student ID | E.g. `TP076360` | 
-| **Col K** | Others - RM 6 / Hour | Corresponds to **Operation Duty** (`Q11`) | 
-| **Col L** | Others - RM 10 / Hour | Corresponds to **Other Duty** (`Q13`) | 
-| **Col M** | Others - RM 7 / Hour | Corresponds to **Event Duty** (`Q12`) | 
-| **Col P** | Grand Total (Hours) | Expected formula: `=SUM(I# + K# + L# + M# + N#)` | 
-| **Col Q** | Grand Total (RM) | Calculated total pay based on hourly rate multipliers | 
+Use the confirmed team and claim month to select the workbook. For October 2026 the filenames are:
 
-*Note on Column Positioning*: In the breakdown sheet, Column L (RM 10/hr) precedes Column M (RM 7/hr). Take care not to invert Event and Other duty hours.
+- Team A — Breakdown.Form_Team_A_October.2026.xlsx
+- Team B — Breakdown.Form_Team_B_October.2026.xlsx
 
-## 2. Standard Audit Workflow
+Both workbooks use the Salary sheet and the same column layout. Match the claim name in E6 against column C, allowing for the breakdown's (A/V) prefix. The claim IC number is in E7. Breakdown column D holds the student ID. Report missing or ambiguous workbook or name matches and continue with the other claims.
 
-```
-[ Individual Claim Form ]                    [ Master Breakdown Form ]
-  E6 (Name)           ────── match ───────>   Column C (Name)
-  Q11 (Op Duty, RM6)  ────── match ───────>   Column K (RM 6/hr)
-  Q12 (Ev Duty, RM7)  ────── match ───────>   Column M (RM 7/hr)
-  Q13 (Oth Duty,RM10) ────── match ───────>   Column L (RM 10/hr)
-  Q14 (Total Hours)   ────── match ───────>   Column P (Total Hours)
-  R14 (Total Pay)     ────── match ───────>   Column Q (Total RM)
+## Reconcile hours and pay
 
-```
+| Claim cell | Meaning | Salary column |
+| --- | --- | --- |
+| Q11 | Code 1 hours | K |
+| Q12 | Code 2 hours | M |
+| Q13 | Code 3 hours | L |
+| Q14 | Total hours | P |
+| R14 | Total pay | Q |
 
-### Verification Steps
+Treat blank Q11–Q13 duty-hour cells as zero. Keep code 2 and code 3 hours in their separate categories for Team B even though both rates are RM 6/hour. Calculate expected pay using the team's rates above. Check the rates on populated duty rows, the category hours, and the hours and pay totals. Verify Q14 sums Q11:Q13 and R14 sums R11:R13.
 
-1. **Name Matching**: Match the assistant's name from `E6` of the claim form against `Column C` in the breakdown form.
-
-2. **Category Reconciliation**:
-
-   * Check `Q11` against `Column K` (RM 6/hr rate).
-
-   * Check `Q12` against `Column M` (RM 7/hr rate).
-
-   * Check `Q13` against `Column L` (RM 10/hr rate).
-
-3. **Total Reconciliation**:
-
-   * Verify `Q14` matches `Column P`.
-
-   * Verify `R14` matches `Column Q`.
-
-4. **Formula & Anomaly Inspection**:
-
-   * Load the breakdown workbook with `data_only=False` to verify that `Column P` contains the proper `=SUM(...)` formula and is not overwritten with hardcoded zero or static text.
-
-   * Scan for blank rows that retain calculated zeroes or unlinked amounts.
-
-   * Calculate exact variance (e.g., -1 hour in Col K = -RM 6.00 in Col Q).
-
-## 3. Python Verification Script Template
-
-```
-import openpyxl
-
-def audit_claim(claim_path, breakdown_path):
-    # Load claim form
-    wb_claim = openpyxl.load_workbook(claim_path, data_only=True)
-    ws_claim = wb_claim.active
-    name = ws_claim['E6'].value.strip()
-    op_duty = ws_claim['Q11'].value or 0
-    ev_duty = ws_claim['Q12'].value or 0
-    oth_duty = ws_claim['Q13'].value or 0
-    total_hrs = ws_claim['Q14'].value or 0
-    total_pay = ws_claim['R14'].value or 0
-
-    # Load breakdown form
-    wb_bd = openpyxl.load_workbook(breakdown_path, data_only=True)
-    ws_bd = wb_bd['Salary']
-    
-    # Also load formulas
-    wb_bd_f = openpyxl.load_workbook(breakdown_path, data_only=False)
-    ws_bd_f = wb_bd_f['Salary']
-
-    matched = False
-    for r in range(4, ws_bd.max_row + 1):
-        c_name = str(ws_bd.cell(r, 3).value or '')
-        if name.lower() in c_name.lower():
-            matched = True
-            bd_k = ws_bd.cell(r, 11).value or 0
-            bd_l = ws_bd.cell(r, 12).value or 0
-            bd_m = ws_bd.cell(r, 13).value or 0
-            bd_p = ws_bd.cell(r, 16).value or 0
-            bd_q = ws_bd.cell(r, 17).value or 0
-            bd_p_formula = ws_bd_f.cell(r, 16).value
-
-            print(f"Auditing: {name} (Row {r})")
-            print(f"  Operation Duty: Claim={op_duty} | Breakdown={bd_k} -> {'OK' if op_duty == bd_k else 'MISMATCH'}")
-            print(f"  Event Duty:     Claim={ev_duty} | Breakdown={bd_m} -> {'OK' if ev_duty == bd_m else 'MISMATCH'}")
-            print(f"  Other Duty:     Claim={oth_duty} | Breakdown={bd_l} -> {'OK' if oth_duty == bd_l else 'MISMATCH'}")
-            print(f"  Total Hours:    Claim={total_hrs} | Breakdown={bd_p} -> {'OK' if total_hrs == bd_p else 'MISMATCH'}")
-            print(f"  Total Pay (RM): Claim={total_pay} | Breakdown={bd_q} -> {'OK' if total_pay == bd_q else 'MISMATCH'}")
-            if bd_p_formula == 0:
-                print(f"  WARNING: Column P formula is overwritten with hardcoded 0 in row {r}!")
-            break
-
-    if not matched:
-        print(f"Error: {name} not found in breakdown sheet.")
-
-```
+Inspect the Salary sheet formulas as well as the values. Column P should sum columns I, K, L, M, and N on the same row. Flag hardcoded totals and blank rows with calculated zeroes or unlinked amounts. Verify that column Q applies the appropriate team rates. Report exact hour and RM differences and list claims skipped for manual review separately.
