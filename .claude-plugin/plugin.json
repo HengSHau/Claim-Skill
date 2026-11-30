@@ -1,0 +1,11 @@
+{
+  "name": "claim-skill",
+  "version": "1.0.0",
+  "description": "Audit student assistant claim forms against the Team A or Team B monthly salary breakdown workbook.",
+  "author": {
+    "name": "HengSHau"
+  },
+  "homepage": "https://github.com/HengSHau/Claim-Skill",
+  "repository": "https://github.com/HengSHau/Claim-Skill",
+  "keywords": ["claims", "audit", "payroll", "excel", "salary-breakdown"]
+}

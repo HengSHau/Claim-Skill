@@ -1,0 +1,23 @@
+{
+  "name": "claim-skill-marketplace",
+  "owner": {
+    "name": "HengSHau"
+  },
+  "metadata": {
+    "description": "Claim form audit skills for student assistant payroll.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "claim-skill",
+      "source": "./",
+      "description": "Audit student assistant claim forms against the Team A or Team B monthly salary breakdown workbook.",
+      "version": "1.0.0",
+      "author": {
+        "name": "HengSHau"
+      },
+      "category": "productivity",
+      "keywords": ["claims", "audit", "payroll", "excel"]
+    }
+  ]
+}
