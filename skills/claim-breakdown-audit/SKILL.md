@@ -13,7 +13,7 @@ Read the duty code from column D and the hourly rate from column H on the same d
 | --- | --- | ---: | ---: |
 | 1 | Operation | 6 | 5 |
 | 2 | Event | 7 | 6 |
-| 3 | Other / Special Task | 10 | 6 |
+| 3 | Other / Special Task | 10 | 7 |
 
 Use only codes 1 and 2 to identify the team. Ignore unused blank duty rows. If populated code 1 or 2 rows give conflicting team signals or have missing or unsupported rates, or if there is no usable code 1 or 2 evidence, flag the claim for manual review. Report the relevant row numbers and code/rate pairs, skip that person's claim, and continue with the remaining claims.
 
@@ -36,6 +36,6 @@ Both workbooks use the Salary sheet and the same column layout. Match the claim 
 | Q14 | Total hours | P |
 | R14 | Total pay | Q |
 
-Treat blank Q11–Q13 duty-hour cells as zero. Keep code 2 and code 3 hours in their separate categories for Team B even though both rates are RM 6/hour. Calculate expected pay using the team's rates above. Check the rates on populated duty rows, the category hours, and the hours and pay totals. Verify Q14 sums Q11:Q13 and R14 sums R11:R13.
+Treat blank Q11–Q13 duty-hour cells as zero. Keep code 1, code 2 and code 3 hours in their separate categories for each team. Calculate expected pay using the team's rates above. Check the rates on populated duty rows, the category hours, and the hours and pay totals. Verify Q14 sums Q11:Q13 and R14 sums R11:R13.
 
 Inspect the Salary sheet formulas as well as the values. Column P should sum columns I, K, L, M, and N on the same row. Flag hardcoded totals and blank rows with calculated zeroes or unlinked amounts. Verify that column Q applies the appropriate team rates. Report exact hour and RM differences and list claims skipped for manual review separately.
