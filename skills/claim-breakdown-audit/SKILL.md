@@ -11,6 +11,15 @@ Take each person's team from the team list workbook, `team_list.xlsx`. It has on
 
 Match each claim form to the list by IC number (claim cell E7), then confirm the name (claim cell E6). Compare IC numbers ignoring dashes, spaces and letter case; some are written without dashes, and international students have passport numbers instead. An IC number typed into a cell Excel treats as a number loses its leading 0 (for example 10203140567 for 010203-14-0567). Treat that as a match, and tell the user to format the form's IC cell as text. Where the IC number is missing on either side, match by name, ignoring case, extra spaces and the (A/V) prefix.
 
+Once matched, the IC in the claim form's E7 must be written exactly as it is in the list, including the dashes (for example `010203-14-0567`, not `010203140567`). When a form's E7 differs from the list in any way, change it to the list's value straight away, without asking first. Format the cell as text so leading zeros stay. Differences include:
+
+- missing dashes;
+- a leading 0 lost because the cell is a number;
+- stray characters such as a "/" in front;
+- a different number.
+
+The list is the reference. Afterwards, report each change with the form, the old value and the new value. List any change where the number itself was different, not just its format, separately, so the user can check that the list is right.
+
 Fill in a missing IC or passport number yourself when the other side has it, without asking first:
 
 - If a claim form's E7 is blank and the list has the person's number, write it into E7.
@@ -140,6 +149,15 @@ Report anyone out of order, with the row and the name that should come before or
 Check each shift's code against its date and times. A shift that starts on a Saturday or Sunday is code 3. A weekday shift that starts at 18:00 or later is code 2, and a weekday shift that ends by 18:00 is code 1. On a weekday, work before 18:00 is always code 1, whatever it is: an event, a rehearsal or maintenance. Report a weekday code 2 or code 3 row before 18:00 with the RM overpaid. Weekends stay code 3 all day. Report any shift whose code does not fit, with the row, date, times, remark and the RM difference.
 
 The remark (column K) on a code 2 or code 3 row must be the name of the event worked, as written in the calendar. A code 2 or code 3 row whose remark is Standby, Morning duty or blank is wrong even when the date and time fit the code.
+
+The remark is the calendar's event name and nothing else:
+
+- No role or job: remove words such as PIC, FOH, FOH Crew, Stagecrew or Standby. "Tales Of Archipelago 2026 Stagecrew & PIC" becomes "Tales of Archipelago", and "Graduation Standby" becomes "Graduation November 2026".
+- A rehearsal, setup or audition keeps that word only when the calendar's entry for that day uses it, for example "Graduation November 2026 Setup". When the calendar lists only the rehearsal that day, the remark is the rehearsal, and when it lists only the event, the remark is the event.
+- Spelling, spacing, capitals and the year are as in the calendar, for example "IBOH 2026" not "IBOH2026", and "Graduation November 2026" not "Graduation Novermber 2026" or "Graduation November 2027".
+- Several events on one row are separated by commas, not " / " or "&".
+
+Report every remark that differs, with the form, row, date, remark and the calendar name. Offer to rewrite the remarks in the claim forms. Where the row's date and time fit more than one calendar event, or none, show the candidates and ask instead of choosing.
 
 Weekend maintenance is allowed as code 3 with a Maintenance remark (including "Testing & Maintenance"). Do not report it as an error. List it in a separate **Maintenance to verify** section, so admin can contact the person for proof. Give the person, row, date, times, hours, RM and remark, and any calendar events that day. Maintenance on a weekday before 18:00 is simply code 1. Report it with the row, date, times and remark, and list the calendar events on that day and time as the likely names. Code 1 rows may say Standby or Morning duty.
 
