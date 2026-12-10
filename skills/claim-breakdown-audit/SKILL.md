@@ -9,7 +9,14 @@ description: Audit student assistant claim forms against the Team A or Team B sa
 
 Take each person's team from the team list workbook, `team_list.xlsx`. It has one sheet, Team List, with columns Name, Nickname, Student ID, IC Number, Email, Team (A or B) and Notes. IC Number is blank for people who have not claimed yet; fill it in from their first claim form. It is usually in the folder above the monthly claim folders; if you cannot find it, ask the user where it is. It holds personal data, so never copy it into this plugin or any git repository.
 
-Match each claim form to the list by IC number (claim cell E7), then confirm the name (claim cell E6). Compare IC numbers ignoring dashes, spaces and letter case; some are written without dashes, and international students have passport numbers instead. An IC number typed into a cell Excel treats as a number loses its leading 0 (for example 10203140567 for 010203-14-0567). Treat that as a match, and tell the user to format the form's IC cell as text. Where the IC number is missing on either side, match by name, ignoring case, extra spaces and the (A/V) prefix, and tell the user which IC number to add to the list. When matching against the breakdown and master breakdown, also confirm the student ID. Report each of these and continue with the other claims:
+Match each claim form to the list by IC number (claim cell E7), then confirm the name (claim cell E6). Compare IC numbers ignoring dashes, spaces and letter case; some are written without dashes, and international students have passport numbers instead. An IC number typed into a cell Excel treats as a number loses its leading 0 (for example 10203140567 for 010203-14-0567). Treat that as a match, and tell the user to format the form's IC cell as text. Where the IC number is missing on either side, match by name, ignoring case, extra spaces and the (A/V) prefix.
+
+Fill in a missing IC or passport number yourself when the other side has it, without asking first:
+
+- If a claim form's E7 is blank and the list has the person's number, write it into E7.
+- If the list's IC Number is blank and the person's claim form has one, write it into the list.
+
+Tell the user what you filled in, with the person and the file. If neither the form nor the list has the number, list those people and ask the user for their IC or passport numbers. Do this for the list too: name everyone whose IC Number is still blank, and say whether they claimed this month. When matching against the breakdown and master breakdown, also confirm the student ID. Report each of these and continue with the other claims:
 
 - a person who is not on the list;
 - an IC number that matches one person while the name matches another;
