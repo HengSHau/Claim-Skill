@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Claim form audit skills for student assistant payroll.",
-    "version": "1.0.20"
+    "version": "1.0.21"
   },
   "plugins": [
     {
       "name": "claim-skill",
       "source": "./",
       "description": "Audit student assistant claim forms against the Team A or Team B monthly salary breakdown workbook.",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "author": {
         "name": "HengSHau"
       },

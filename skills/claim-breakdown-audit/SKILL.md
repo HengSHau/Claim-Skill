@@ -32,6 +32,10 @@ Ignore unused blank duty rows.
 
 Team B has only two pay rates: RM 5/hour for normal operation shifts, and RM 6/hour for shifts after 6pm or on weekends.
 
+## Check the claim month
+
+The month and year in claim cells I8 and J8 must match the month folder being audited, and every shift date in column C must fall in that month and year. A form whose month or dates belong to another month may have been put in the wrong folder or filled in with the wrong month. Report it with the file, the I8/J8 month and the dates that do not fit, and ask the user which month it belongs to. Never leave a form out of the audit without saying so. Also report any shift dated after the day the form was last saved, because work cannot be claimed before it is done.
+
 ## Select the breakdown workbook
 
 Use the confirmed team and claim month to select the workbook. For October 2026 the filenames are:
@@ -56,6 +60,8 @@ In the Team B breakdown both L and M are paid RM 6/hour: check that the L and M 
 The claim form's bottom totals must match its summary: I66 (total hours) must equal Q14, and J66 (total pay) must equal R14. Report a blank, typed or different I66 or J66 with both values. Recommend `=Q14` in I66 and `=R14` in J66; some forms still have the duty-row formulas copied into row 66, which leaves them blank.
 
 Treat blank Q11–Q13 duty-hour cells as zero. Keep code 1, code 2 and code 3 hours in their separate categories for each team, including Team B's code 2 and code 3 hours even though both are paid RM 6/hour. Calculate expected pay using the team's rates above. Check the rates on populated duty rows, the category hours, and the hours and pay totals. Verify Q14 sums Q11:Q13 and R14 sums R11:R13.
+
+Check the multipliers in the claim form's summary formulas as well as its values. R11, R12 and R13 must multiply Q11, Q12 and Q13 by the team's code 1, code 2 and code 3 rates: ×6, ×7 and ×10 for Team A, and ×5, ×6 and ×6 for Team B. A Team B form copied from the Team A template still multiplies by 7 and 10. Report every wrong multiplier, even when that code has no hours this month, because it will overpay as soon as it does.
 
 Inspect the Salary sheet formulas as well as the values. Column P should sum columns I, K, L, M, and N on the same row. Flag hardcoded totals and blank rows with calculated zeroes or unlinked amounts. Verify that column Q applies the appropriate team rates. Report exact hour and RM differences and list claims skipped for manual review separately.
 
@@ -102,6 +108,8 @@ For the whole month, verify that:
 - the breakdown "Total Hours" equals the master's total hours.
 
 Report anyone who appears in one file but not another. The breakdown and master breakdown list only people who are paid that month: report every person row whose amount (breakdown Q, master breakdown G) is zero or blank, so it can be deleted. Unused blank template rows with no name are not reported.
+
+Every person row in the breakdown must be visible and look like the rows around it: the same row height and the same cell formats (font, number format, borders). The template's spare rows can be hidden, shorter or bordered differently, so a person added to a spare row can end up hidden or squashed. Report each person row that is hidden or differs, with the row, the name and what differs. When you add a person to a spare row yourself, give it the height and formats of a normal person row.
 
 List people in A–Z order of name, ignoring the (A/V) prefix and letter case:
 
