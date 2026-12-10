@@ -63,6 +63,15 @@ Treat blank Q11–Q13 duty-hour cells as zero. Keep code 1, code 2 and code 3 ho
 
 Check the multipliers in the claim form's summary formulas as well as its values. R11, R12 and R13 must multiply Q11, Q12 and Q13 by the team's code 1, code 2 and code 3 rates: ×6, ×7 and ×10 for Team A, and ×5, ×6 and ×6 for Team B. A Team B form copied from the Team A template still multiplies by 7 and 10. Report every wrong multiplier, even when that code has no hours this month, because it will overpay as soon as it does.
 
+The same Team A rates can also be left in two other places on a Team B form, so check them too:
+
+- **Rate formula in column H.** Each duty row's H formula picks the rate from the code in column D, for example `=IF(D11=1,5,IF(D11=2,6,IF(D11=3,6,…)))` for Team B. Check the formula on every duty row (11 to 65), not only the rows in use, and report a formula that gives a rate other than the team's for any code. A Team B form copied from Team A gives 7 for code 2 and 10 for code 3.
+- **Rate labels in O11 to O13.** The duty code descriptions state the hourly rate, for example "OTHER (Special Task/Sunday Shift) RM10 / HOUR RATE" in O13. Each label must state the team's rate for that code. Report a label with another team's rate, with the corrected wording.
+
+When you fix a form, fix all of these together: the H formulas, R11 to R13, and the O11 to O13 labels. Then recalculate and check that R14 and J66 still show the rounded total.
+
+Before saving a form or workbook, check that nobody has it open: look for an Excel lock file (`~$` followed by the file name) in the same folder. Excel cannot save over a file that someone else has open, and when it is driven by a script with alerts turned off the save can fail without an error. If the file is open, ask the user to close it first. After saving, reopen the file read-only and confirm the changed cells, then report any file that did not save.
+
 Inspect the Salary sheet formulas as well as the values. Column P should sum columns I, K, L, M, and N on the same row. Flag hardcoded totals and blank rows with calculated zeroes or unlinked amounts. Verify that column Q applies the appropriate team rates. Report exact hour and RM differences and list claims skipped for manual review separately.
 
 ### Round each person's pay to whole ringgit (from November 2026)
