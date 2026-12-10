@@ -108,7 +108,9 @@ The rounded amount is the one paid, so it must appear in:
 
 The month's grand totals are the sum of the rounded per-person amounts, not the rounded sum of the exact amounts. Every grand total is therefore a whole number.
 
-For November 2026 and later, report every per-person total that still has cents, or that is rounded the wrong way, with the file, cell, the amount shown, the correct rounded amount and the difference. Also report a total that is rounded but by a typed number instead of a formula. Recommend formulas such as `=ROUND(SUM(R11:R13),0)` for R14 and wrapping the breakdown Q formula in `ROUND(…,0)`. Excel's ROUND rounds RM x.50 up, which matches the rule. Do not round, and do not report cents, for October 2026 and earlier.
+For November 2026 and later, report every per-person total that still has cents, or that is rounded the wrong way, with the file, cell, the amount shown, the correct rounded amount and the difference. Also report a total that is rounded but by a typed number instead of a formula. Recommend formulas such as `=ROUND(SUM(R11:R13),0)` for R14 and wrapping the breakdown Q formula in `ROUND(…,0)`. Excel's ROUND rounds RM x.50 up, which matches the rule.
+
+Check the formulas in every claim form, not only the totals that show cents. R14 must be `=ROUND(SUM(R11:R13),0)` and J66 must be `=R14`. A form whose R14 is still `=SUM(R11:R13)`, or whose J66 adds up the duty rows itself, may show a whole number this month by chance but will show cents as soon as the hours change. List these forms separately from those that already show cents, and offer to fix them all in one go. Do not round, and do not report cents, for October 2026 and earlier.
 
 ## Tally the master, breakdown and master breakdown
 
@@ -158,6 +160,8 @@ The remark is the calendar's event name and nothing else:
 - Several events on one row are separated by commas, not " / " or "&".
 
 Report every remark that differs, with the form, row, date, remark and the calendar name. Offer to rewrite the remarks in the claim forms. Where the row's date and time fit more than one calendar event, or none, show the candidates and ask instead of choosing.
+
+A weekend code 3 row whose remark is Standby, even with Office as its location, is standby for that day's event. Suggest the calendar event running at that time, for example "Graduation November 2026" for Standby on the graduation Saturday. Report any part of the row that falls outside the event's calendar hours, for example a row from 18:00 to 19:00 when the event ends at 18:00.
 
 Weekend maintenance is allowed as code 3 with a Maintenance remark (including "Testing & Maintenance"). Do not report it as an error. List it in a separate **Maintenance to verify** section, so admin can contact the person for proof. Give the person, row, date, times, hours, RM and remark, and any calendar events that day. Maintenance on a weekday before 18:00 is simply code 1. Report it with the row, date, times and remark, and list the calendar events on that day and time as the likely names. Code 1 rows may say Standby or Morning duty.
 

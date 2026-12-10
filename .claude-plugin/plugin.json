@@ -1,6 +1,6 @@
 {
   "name": "claim-skill",
-  "version": "1.0.25",
+  "version": "1.0.26",
   "description": "Audit student assistant claim forms against the Team A or Team B monthly salary breakdown workbook.",
   "author": {
     "name": "HengSHau"
