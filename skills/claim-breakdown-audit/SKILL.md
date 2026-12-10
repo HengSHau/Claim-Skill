@@ -136,11 +136,22 @@ The remark (column K) on a code 2 or code 3 row must be the name of the event wo
 
 Weekend maintenance is allowed as code 3 with a Maintenance remark (including "Testing & Maintenance"). Do not report it as an error. List it in a separate **Maintenance to verify** section, so admin can contact the person for proof. Give the person, row, date, times, hours, RM and remark, and any calendar events that day. Maintenance on a weekday before 18:00 is simply code 1. Report it with the row, date, times and remark, and list the calendar events on that day and time as the likely names. Code 1 rows may say Standby or Morning duty.
 
-From September 2026, code 1 runs only until 18:00. A weekday shift that starts before 18:00 and ends after 18:00 must be split into two rows: the hours before 18:00 as code 1, and the hours from 18:00 as code 2. For example, Wednesday 17:00 to 01:00 is one row of 17:00–18:00 code 1 (1 hour) and one row of 18:00–01:00 code 2 (7 hours). Report a single row that crosses 18:00, whatever code it uses, with the two rows it should be and the RM difference. For Team A, 17:00–01:00 claimed as one code 1 row is RM 48 (8 × 6); split correctly it is RM 55 (1 × 6 + 7 × 7). For August 2026 and earlier, do not split: a weekday shift that started before 18:00 was code 1 for its whole length (for example Standby 14:00–18:30), so do not report those rows. Splitting a row at 18:00 is not a break: the two rows still count as one continuous stretch for the break rule below, so 17:00–01:00 also needs a break.
+From September 2026, code 1 runs only until 18:00.
+
+A person who works a code 1 duty up to 18:00 must take a 30-minute break before starting code 2. Their code 2 duty can start at 18:30 at the earliest, and 18:00–18:30 is not claimed. A person who did no duty before 18:00 that day may start code 2 at 18:00. Report a code 2 row that starts before 18:30 straight after a code 1 row ending at 18:00. Give the row, the date, the times, the correct start of 18:30, and the RM overpaid for the half hour.
+
+A weekday shift that starts before 18:00 and ends after 18:00 must be split into two rows: code 1 up to 18:00, then code 2 from 18:30. For example, Wednesday 17:00 to 01:00 is claimed as two rows:
+
+- 17:00–18:00 code 1 (1 hour);
+- 18:30–01:00 code 2 (6.5 hours).
+
+Report a single row that crosses 18:00, whatever code it uses, with the two rows it should be and the RM difference. For Team A, 17:00–01:00 claimed as one code 1 row is RM 48 (8 × 6). Split correctly, it is RM 51.50 (1 × 6 + 6.5 × 7).
+
+For August 2026 and earlier, do not split. A weekday shift that started before 18:00 was code 1 for its whole length (for example Standby 14:00–18:30), so do not report those rows.
 
 ### Breaks
 
-Everyone must take a break of at least 30 minutes after every 6 hours of continuous work. This rule has applied for a long time, so check it in every month, including past months. For each person and day, join rows that follow each other with a gap of less than 30 minutes, including a row split at 18:00 and a shift that runs past midnight. Report any stretch longer than 6 hours, with the rows, the times, the length of the stretch and where the 30-minute break should be. Exactly 6 hours is allowed. For example, 08:00–14:00 then 14:30–19:30 is fine; 08:00–14:00 then 14:15–19:30, or one row of 18:00–01:00, is not. The break is not claimed, so the hours on either side of it are claimed as separate rows.
+Everyone must take a break of at least 30 minutes after every 6 hours of continuous work. This rule has applied for a long time, so check it in every month, including past months. For each person and day, join rows that follow each other with a gap of less than 30 minutes, including a shift that runs past midnight. Report any stretch longer than 6 hours, with the rows, the times, the length of the stretch and where the 30-minute break should be. Exactly 6 hours is allowed. For example, 08:00–14:00 then 14:30–19:30 is fine; 08:00–14:00 then 14:15–19:30, or one row of 18:00–01:00, is not. The break is not claimed, so the hours on either side of it are claimed as separate rows.
 
 ### Location (column L)
 
@@ -164,7 +175,7 @@ Report any row that breaks either rule, with the row, remark and location.
 
 A shift whose time out is earlier than its time in ran past midnight. For example, 22:00 to 01:00 is 3 hours.
 
-- **Rate:** crossing midnight does not change the code; the day the shift (or its post-18:00 part) starts decides it. Friday 22:00 to Saturday 01:00 is all code 2, and Sunday 22:00 to Monday 01:00 is all code 3. Crossing 18:00 on a weekday does change the code, so split the row at 18:00 as described above. Friday 17:00 to Saturday 01:00 is 17:00–18:00 code 1 plus 18:00–01:00 code 2.
+- **Rate:** crossing midnight does not change the code; the day the shift (or its post-18:00 part) starts decides it. Friday 22:00 to Saturday 01:00 is all code 2, and Sunday 22:00 to Monday 01:00 is all code 3. Crossing 18:00 on a weekday does change the code, so split the row at 18:00 as described above. Friday 17:00 to Saturday 01:00 is 17:00–18:00 code 1, then 18:30–01:00 code 2 after the 30-minute break.
 - **Claim form:** one row, dated the start day, with the real time in and time out. The form's hours formula in column I only handles shifts that end between 00:00 and 00:59; a shift ending at 01:00 or later shows negative hours and negative pay. Report every row with zero or negative hours, or hours that differ from (time out − time in), adding 24 hours when the time out is earlier. Give the correct hours and RM. Recommend replacing the column I formula with `=IF(G11<>"",ROUND(MOD(G11-F11,1)*24,2),"")`, copied down.
 - **Master:** the check-in date is the start day, and the check-out date (columns F–H) must be the next day. The month and year move on as well when the shift starts on the last day of the month. A check-out date equal to the check-in date gives negative hours in column J. Report it.
 - **Master time cells:** keep the time cells (E and I) as text such as "10:00 PM". If a time is typed as a real Excel time, the column L rate formula shows #VALUE!. Report any #VALUE! or other error in J, L or M.
